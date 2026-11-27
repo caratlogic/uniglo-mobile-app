@@ -1,4 +1,8 @@
-import { Diamond, PublicDiamond } from "@/services/diamondService";
+import {
+    calculateTotalPrice,
+    Diamond,
+    PublicDiamond,
+} from "@/services/diamondService";
 import { SHAPES } from "@/types/diamond.types";
 import { useRouter } from "expo-router";
 import { Text, TouchableOpacity, View } from "react-native";
@@ -139,7 +143,10 @@ export function DiamondCard({ diamond }: DiamondCardProps) {
                             <View className="flex-row justify-between">
                                 <Text className="text-gray-400 text-sm">$TOTAL:</Text>
                                 <Text className="font-bold text-black text-sm">
-                                    {fullDiamond.priceListUSD?.toFixed(2) || "-"}
+                                    {calculateTotalPrice(
+                                        fullDiamond.weight,
+                                        fullDiamond.pricePerCts,
+                                    )?.toFixed(2) || "-"}
                                 </Text>
                             </View>
                         </>

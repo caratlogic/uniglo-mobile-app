@@ -9,7 +9,7 @@ import {
     isDiamondCartItem,
     removeFromCart,
 } from "@/services/cartServices";
-import { Diamond } from "@/services/diamondService";
+import { calculateTotalPrice, Diamond } from "@/services/diamondService";
 import { SHAPES } from "@/types/diamond.types";
 import { Ionicons } from "@expo/vector-icons";
 import { Redirect, router } from "expo-router";
@@ -144,7 +144,10 @@ function CartDiamondCard({ diamond }: { diamond: Diamond }) {
                     <View className="flex-row justify-between">
                         <Text className="text-gray-400 text-sm">$TOTAL:</Text>
                         <Text className="font-bold text-black text-sm">
-                            {diamond.priceListUSD?.toFixed(2) || "-"}
+                            {calculateTotalPrice(
+                                diamond.weight,
+                                diamond.pricePerCts,
+                            )?.toFixed(2) || "-"}
                         </Text>
                     </View>
                 </View>

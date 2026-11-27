@@ -233,6 +233,22 @@ interface ApiResponse<T> {
     };
 }
 
+/**
+ * Total price of a diamond — same formula as the web app
+ * (frontend/src/interface/diamondInterface.ts: calculateTotalPrice):
+ * carat weight × price per carat. Returns null when either value is missing.
+ * Note: priceListUSD is the Rapaport list price per carat, NOT the total.
+ */
+export const calculateTotalPrice = (
+    weight: number | null | undefined,
+    pricePerCts: number | null | undefined,
+): number | null => {
+    if (typeof weight !== "number" || typeof pricePerCts !== "number") {
+        return null;
+    }
+    return weight * pricePerCts;
+};
+
 export const searchDiamonds = async (
     params: DiamondParams,
 ): Promise<{

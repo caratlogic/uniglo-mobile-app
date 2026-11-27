@@ -2,7 +2,7 @@
     "expo": {
         "name": "Uniglo Diamonds",
         "slug": "UnigloDiamonds",
-        "version": "2.0.3",
+        "version": "2.0.4",
         "orientation": "portrait",
         "icon": "./assets/images/appLogo.png",
         "scheme": "uniglo",
@@ -57,7 +57,7 @@
         },
         "updates": {
             "url": "https://u.expo.dev/5c11c11b-a247-48b5-b525-cc08cdf87535",
-            "checkAutomatically": "ON_ERROR_RECOVERY",
+            "checkAutomatically": "ON_LOAD",
             "fallbackToCacheTimeout": 0
         }
     }

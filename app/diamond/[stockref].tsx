@@ -2,7 +2,12 @@ import { AppHeader } from "@/components/shared/AppHeader";
 import { DiamondImage } from "@/components/shared/DiamondMedia";
 import { useAuth } from "@/context/AuthContext";
 import { addToCart, holdDiamond } from "@/services/cartServices";
-import { Diamond, PublicDiamond, fetchDiamondById } from "@/services/diamondService";
+import {
+    Diamond,
+    PublicDiamond,
+    calculateTotalPrice,
+    fetchDiamondById,
+} from "@/services/diamondService";
 import { createDiamondInquiry } from "@/services/inquiryServices";
 import { Ionicons } from "@expo/vector-icons";
 import { useLocalSearchParams, useRouter } from "expo-router";
@@ -331,10 +336,18 @@ export default function DiamondDetailScreen() {
                         </View>
 
                         {/* ── Price ── */}
-                        {isAuthenticated && (diamond as Diamond).priceListUSD ? (
+                        {isAuthenticated &&
+                        calculateTotalPrice(
+                            diamond.weight,
+                            (diamond as Diamond).pricePerCts,
+                        ) ? (
                             <View className="flex-row items-baseline gap-2 mb-4">
                                 <Text className="text-lg font-latoBold text-gray-900">
-                                    ${(diamond as Diamond).priceListUSD.toLocaleString()} USD
+                                    ${calculateTotalPrice(
+                                        diamond.weight,
+                                        (diamond as Diamond).pricePerCts,
+                                    )?.toLocaleString()}{" "}
+                                    USD
                                 </Text>
                             </View>
                         ) : !isAuthenticated ? (
