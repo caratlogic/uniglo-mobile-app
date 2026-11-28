@@ -3,6 +3,7 @@ import { useAuth } from "@/context/AuthContext";
 import { deleteAccount, disableAccount, getUserProfile, UserProfile } from "@/services/userServices";
 import { Ionicons } from "@expo/vector-icons";
 import { Redirect, router } from "expo-router";
+import * as Updates from "expo-updates";
 import React, { useCallback, useEffect, useState } from "react";
 import {
     ActivityIndicator,
@@ -660,6 +661,15 @@ export default function ProfileScreen() {
                                 </>
                             )}
                         </TouchableOpacity>
+
+                        {/* ── App / OTA version info ── */}
+                        <Text className="text-center text-xs text-gray-400 font-lato">
+                            Version {Updates.runtimeVersion ?? "-"}
+                            {" · "}
+                            {Updates.isEmbeddedLaunch || !Updates.updateId
+                                ? "built-in"
+                                : `update ${Updates.updateId.slice(0, 8)}`}
+                        </Text>
 
                         {/* Bottom spacing */}
                         <View className="h-6" />
